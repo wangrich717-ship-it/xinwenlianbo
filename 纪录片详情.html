@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>跟着纪录片学面试 - 详情</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	<style>
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; background: #f8f9fa; min-height: 100vh; color: #1a1a1a; display: flex; justify-content: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+		.page-container { max-width: 375px; width: 100%; min-height: 100vh; background: #f8f9fa; position: relative; overflow-x: hidden; }
+		.status-bar{height:44px;background:#f8f9fa;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-size:14px;font-weight:600;color:#1a1a1a}
+		.status-bar-left,.status-bar-right{display:flex;align-items:center;gap:4px}
+		.nav-bar{height:44px;background:#f8f9fa;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:.5px solid #e5e5e7}
+		.nav-back,.nav-right{width:32px;height:32px;background:transparent;border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#969696;font-size:18px;cursor:pointer;transition:background-color .2s ease}
+		.nav-back:active,.nav-right:active{background:rgba(14,182,152,.1)}
+		.nav-title{font-size:17px;font-weight:600;color:#1a1a1a}
+
+		.content{padding:16px;background:#f8f9fa}
+
+		.hero{position:relative;border-radius:16px;overflow:hidden;height:200px;margin-bottom:16px;background:radial-gradient(120% 120% at 80% 10%, rgba(255,208,0,.25) 0%, rgba(255,208,0,0) 60%),linear-gradient(135deg,#FFF7E6 0%, #FFD166 100%);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+		.hero .title{position:absolute;left:16px;top:16px;color:#1a1a1a;font-weight:800;line-height:1.2}
+		.hero .title .cn{font-size:22px;letter-spacing:2px}
+		.hero .title .en{opacity:.9;font-size:12px}
+		.play-btn{position:absolute;right:12px;bottom:12px;background:#FF3B30;color:#ffffff;border:none;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 18px rgba(255,59,48,.3)}
+
+		.section{background:#ffffff;border-radius:16px;border:1px solid #f2f2f7;box-shadow:0 2px 8px rgba(0,0,0,.04);padding:20px;margin-bottom:16px}
+		.section-header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+		.section-title{font-size:16px;font-weight:600;color:#1a1a1a}
+		.section-content{color:#6c6c70;line-height:1.7;font-size:14px;white-space:pre-wrap}
+
+		/* 标签行 */
+		.tag-row{display:flex;gap:8px;margin-bottom:12px;padding:0 2px}
+		.brand-chip{display:inline-flex;align-items:center;padding:6px 10px;border-radius:12px;font-size:12px;font-weight:700;background:#e8f5f3;color:#0EB698}
+		.cat-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;font-size:12px;font-weight:600}
+		.cat-economy{background:#fef7e0;color:#d4a574}
+		.cat-politics{background:#f0f9ff;color:#0da085}
+		.cat-culture{background:#f5e6e7;color:#e85d75}
+		.cat-society{background:#e8f4f8;color:#0f7a8c}
+		.cat-ecology{background:#f0edf7;color:#d45a3a}
+
+		/* 面试要点容器，与新闻详情一致 */
+		.points-box{background:#f8f9fa;border:1px solid #e5e5e7;border-radius:12px;padding:16px}
+		.point{display:block;background:transparent;border:none;border-radius:0;padding:0;font-size:14px;line-height:1.7;color:#6c6c70}
+		.point + .point{margin-top:8px}
+		.point strong{font-weight:400;color:inherit}
+		.point .em{color:#0EB698;background:#e8f5f3;padding:0 4px;border-radius:4px}
+
+		@media (prefers-color-scheme: dark){
+			body{background:#000;color:#fff}
+			.page-container{background:#000}
+			.status-bar,.nav-bar{background:#000;color:#fff;border-bottom-color:#38383a}
+			.content{background:#000}
+			.section{background:#1c1c1e;border-color:#38383a}
+			.section-title{color:#fff}
+			.section-content{color:#8e8e93}
+			.points-box{background:#2c2c2e;border-color:#38383a}
+			.point{background:transparent;border:none;color:#8e8e93}
+			.point .em{background:#0f2f2b;color:#22c1a3}
+		}
+	</style>
+</head>
+<body>
+	<div class="page-container">
+		<div class="status-bar">
+			<div class="status-bar-left"><span>9:41</span></div>
+			<div class="status-bar-right"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-three-quarters"></i></div>
+		</div>
+		<div class="nav-bar">
+			<button class="nav-back" onclick="history.back()"><i class="fas fa-chevron-left"></i></button>
+			<div class="nav-title">纪录片详情</div>
+			<button class="nav-right"><i class="fas fa-star"></i></button>
+		</div>
+
+		<div class="content">
+			<div class="hero" id="hero">
+				<div class="title">
+					<div class="cn" id="heroTitle">我为群众办实事之基层报到</div>
+					<div class="en">DOCUMENTARY</div>
+				</div>
+				<button class="play-btn" id="playBtn"><i class="fas fa-play"></i> 外站播放</button>
+			</div>
+
+			<div class="section">
+				<div class="tag-row">
+					<span class="brand-chip">纪录片</span>
+					<span id="categoryChip" class="cat-chip">分类</span>
+				</div>
+				<div class="section-header">
+					<div class="section-title">应用</div>
+				</div>
+				<div class="section-content" id="articleText"></div>
+			</div>
+		</div>
+
+		<div class="safe-area-bottom"></div>
+	</div>
+
+	<script>
+		const episodes = [
+			{ id: 20250813, title: '乡村振兴进行时 生态之变焕新生', date: '2025-08-13', category: '经济', link: 'https://www.bilibili.com/bangumi/play/ep690968', article: `问题1：居民反映社区电梯不够用，楼层积水等问题，公职人员应怎样为民解忧？
+1. 前往社区，实地摸底排查，走访询问群众 收集意见。
+2. 向领导汇报，反映问题。
+3. 查阅相关政策文件，需要政策依据。
+4. 召集涉事各方，开展座谈会，会上反映问题，多部门联合寻求解决方案。
+5. 确定解决方案，联系各方，逐步推进，如遇困难，及时向上级部门反映，寻求帮助。
+6. 总结本次工作中存在的问题，吸取教训。
+
+问题2：如果同事在社区工作中遇到群众不配合，不理解，企业不配合等问题而心情低落，工作积极性受挫，你该怎么做？（人际关系题）
+找到同事，从以下方面安慰她：
+1. 每个人都不同，必然存在价值观念、性格上的差异，无法做到让所有人都认同／满意，做到让大部分人认同／满意即可。
+2. 肯定她的工作努力。联系自己的类似经历开导对方，工作中存在问题是正常的，不必过于焦虑。
+3. 表扬其工作态度。心情低落说明是对工作足够上心，没能达到自己的高标准高要求，年轻人如能一直秉持这样认真负责的工作态度，在之后的工作中更能认识自己的不足，努力改正，提高自身工作能力。`, points: [] },
+			{ id: 20250812, title: '匠心中国：小城工坊的世界级标准', date: '2025-08-12', category: '文化', link: 'https://www.bilibili.com/bangumi/play/ep690968', article: `问题1：居民反映社区电梯不够用，楼层积水等问题，公职人员应怎样为民解忧？
+1. 前往社区，实地摸底排查，走访询问群众 收集意见。
+2. 向领导汇报，反映问题。
+3. 查阅相关政策文件，需要政策依据。
+4. 召集涉事各方，开展座谈会，会上反映问题，多部门联合寻求解决方案。
+5. 确定解决方案，联系各方，逐步推进，如遇困难，及时向上级部门反映，寻求帮助。
+6. 总结本次工作中存在的问题，吸取教训。
+
+问题2：如果同事在社区工作中遇到群众不配合，不理解，企业不配合等问题而心情低落，工作积极性受挫，你该怎么做？（人际关系题）
+找到同事，从以下方面安慰她：
+1. 每个人都不同，必然存在价值观念、性格上的差异，无法做到让所有人都认同／满意，做到让大部分人认同／满意即可。
+2. 肯定她的工作努力。联系自己的类似经历开导对方，工作中存在问题是正常的，不必过于焦虑。
+3. 表扬其工作态度。心情低落说明是对工作足够上心，没能达到自己的高标准高要求，年轻人如能一直秉持这样认真负责的工作态度，在之后的工作中更能认识自己的不足，努力改正，提高自身工作能力。`, points: [] }
+		];
+
+		function initPage(){
+			const id = Number(new URLSearchParams(window.location.search).get('id')) || episodes[0].id;
+			const data = episodes.find(n => n.id === id) || episodes[0];
+			document.getElementById('heroTitle').textContent = `纪录片 ${data.date.replace(/-/g,'')}`;
+			document.getElementById('playBtn').addEventListener('click', () => window.open(data.link, '_blank'));
+			const chip = document.getElementById('categoryChip');
+			chip.textContent = data.category;
+			const clsMap = { '经济':'cat-economy','政治':'cat-politics','文化':'cat-culture','社会':'cat-society','生态':'cat-ecology' };
+			chip.className = `cat-chip ${clsMap[data.category] || ''}`;
+			document.getElementById('articleText').textContent = data.article || '暂无内容';
+			const points = document.getElementById('points');
+			if (points) { points.innerHTML = (data.points||[]).map(p => `<div class="point">${p}</div>`).join(''); }
+		}
+
+		window.addEventListener('load', initPage);
+	</script>
+</body>
+</html>
+

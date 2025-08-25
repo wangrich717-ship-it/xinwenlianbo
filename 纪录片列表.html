@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>跟着纪录片学面试 - 列表</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	<style>
+		* { margin: 0; padding: 0; box-sizing: border-box; }
+		body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif; background: #f8f9fa; min-height: 100vh; color: #1a1a1a; display: flex; justify-content: center; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+		.page-container { max-width: 375px; width: 100%; min-height: 100vh; background: #f8f9fa; position: relative; overflow-x: hidden; }
+		.status-bar { height: 44px; background: #f8f9fa; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; font-size: 14px; font-weight: 600; color: #1a1a1a; }
+		.status-bar-left, .status-bar-right { display: flex; align-items: center; gap: 4px; }
+		.nav-bar { height: 44px; background: #f8f9fa; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 0.5px solid #e5e5e7; }
+		.nav-back, .nav-right { width: 32px; height: 32px; background: transparent; border: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #969696; font-size: 18px; cursor: pointer; transition: background-color 0.2s ease; }
+		.nav-back:active, .nav-right:active { background: rgba(14, 182, 152, 0.1); }
+		.nav-title { font-size: 17px; font-weight: 600; color: #1a1a1a; }
+
+		.header-note { margin: 12px 16px 0; background: #ffffff; border: 1px solid #f2f2f7; border-radius: 12px; padding: 12px; color: #6c6c70; font-size: 12px; }
+
+		.filter-tabbar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding: 12px 16px; }
+		.filter-tabbar::-webkit-scrollbar { display: none; }
+		.filter-tab { padding: 8px 14px; background: #ffffff; border: 1px solid #e5e5e7; border-radius: 16px; font-size: 13px; color: #6c6c70; white-space: nowrap; cursor: pointer; transition: all 0.2s ease; }
+		.filter-tab.active { background: #0EB698; border-color: #0EB698; color: #ffffff; }
+
+		.search-row { display: flex; gap: 8px; padding: 12px 16px 0; margin-bottom: 12px; }
+		.search-input { flex: 1; padding: 10px 12px; background: #ffffff; border: 1px solid #e5e5e7; border-radius: 12px; font-size: 14px; color: #1a1a1a; outline: none; }
+		.date-button { width: 40px; height: 40px; background: #ffffff; border: 1px solid #e5e5e7; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #6c6c70; cursor: pointer; position: relative; }
+		.date-button.active { background: #e8f5f3; border-color: #0EB698; color: #0EB698; }
+		.date-button input[type="month"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+		.content { padding: 0 16px 16px; }
+		.card { background: #ffffff; border: 1px solid #f2f2f7; border-radius: 16px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: all 0.2s ease; cursor: pointer; }
+		.card + .card { margin-top: 12px; }
+		.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.10); }
+		.card-tags { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+		.tag { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+		.tag.primary { background: #e8f5f3; color: #0EB698; }
+		.tag.secondary { background: #f0f9ff; color: #0da085; }
+		/* 分类配色 */
+		.tag.secondary.cat-economy { background: #fef7e0; color: #d4a574; }
+		.tag.secondary.cat-politics { background: #f0f9ff; color: #0da085; }
+		.tag.secondary.cat-culture { background: #f5e6e7; color: #e85d75; }
+		.tag.secondary.cat-society { background: #e8f4f8; color: #0f7a8c; }
+		.tag.secondary.cat-ecology { background: #f0edf7; color: #d45a3a; }
+		/* 金句标签 */
+		.tag.quote { background: #fff7e6; color: #e68600; }
+
+		.title { font-size: 16px; font-weight: 600; color: #1a1a1a; line-height: 1.5; }
+		.source { margin-top: 6px; font-size: 12px; color: #6c6c70; }
+		.meta { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; color: #6c6c70; font-size: 12px; }
+		.stat { display: flex; align-items: center; gap: 6px; }
+		.safe-area-bottom { height: 34px; background: #f8f9fa; }
+		@media (max-width: 375px) { .page-container { max-width: 100%; width: 100%; } }
+
+		@media (prefers-color-scheme: dark) {
+			body { background: #000000; color: #ffffff; }
+			.page-container { background: #000000; }
+			.status-bar,.nav-bar { background: #000000; color: #ffffff; border-bottom-color: #38383a; }
+			.header-note { background: #1c1c1e; border-color: #38383a; color: #8e8e93; }
+			.search-input { background: #1c1c1e; border-color: #38383a; color: #ffffff; }
+			.date-button { background: #1c1c1e; border-color: #38383a; color: #8e8e93; }
+			.date-button.active { background: #0f2f2b; border-color: #0EB698; color: #0EB698; }
+			.filter-tab { background: #1c1c1e; border-color: #38383a; color: #ffffff; }
+			.card { background: #1c1c1e; border-color: #38383a; }
+			.tag.primary { background: #0EB698; color: #ffffff; }
+			.tag.secondary { background: #0da085; color: #ffffff; }
+			.tag.secondary.cat-economy { background: #d4a574; color: #ffffff; }
+			.tag.secondary.cat-politics { background: #0da085; color: #ffffff; }
+			.tag.secondary.cat-culture { background: #e85d75; color: #ffffff; }
+			.tag.secondary.cat-society { background: #0f7a8c; color: #ffffff; }
+			.tag.secondary.cat-ecology { background: #d45a3a; color: #ffffff; }
+			.tag.quote { background: #3a2a00; color: #FFB81B; }
+		}
+	</style>
+</head>
+<body>
+	<div class="page-container">
+		<div class="status-bar">
+			<div class="status-bar-left"><span>9:41</span></div>
+			<div class="status-bar-right"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-three-quarters"></i></div>
+		</div>
+		<div class="nav-bar">
+			<button class="nav-back" onclick="history.back()"><i class="fas fa-chevron-left"></i></button>
+			<div class="nav-title">纪录片学面试</div>
+			<button class="nav-right"><i class="fas fa-ellipsis-h"></i></button>
+		</div>
+
+		<div class="filter-tabbar" id="catTabs"></div>
+		<div class="search-row">
+			<input id="searchInput" class="search-input" placeholder="搜索标题关键词" />
+			<div id="monthBtn" class="date-button" title="按月份筛选">
+				<i class="fas fa-calendar-alt"></i>
+				<input id="monthPicker" type="month" />
+			</div>
+		</div>
+
+		<div class="content">
+			<div id="list"></div>
+		</div>
+
+		<div class="safe-area-bottom"></div>
+	</div>
+
+	<script>
+		const episodes = [
+			{ id: 20250813, title: '乡村振兴进行时 生态之变焕新生', date: '2025-08-13', category: '经济', views: 12045, source: '《基层报道之我为群众办实事》', link: 'https://tv.cctv.com/', quote: true },
+			{ id: 20250812, title: '匠心中国：小城工坊的世界级标准', date: '2025-08-12', category: '文化', views: 9986, source: '《匠心中国》', link: 'https://tv.cctv.com/', quote: true },
+			{ id: 20250811, title: '守护绿水青山：生态修复样本', date: '2025-08-11', category: '生态', views: 8621, source: '《绿水青山看中国》', link: 'https://tv.cctv.com/', quote: false }
+		];
+
+		let activeCat = '全部';
+		let selectedMonth = '';
+
+		function initPage(){ renderTabs(); bindEvents(); renderList(); }
+
+		function renderTabs(){
+			const cats = ['全部','经济','政治','文化','社会','生态'];
+			const el = document.getElementById('catTabs');
+			el.innerHTML = cats.map(c => `<div class="filter-tab ${c===activeCat?'active':''}" onclick="selectCat('${c}')">${c}</div>`).join('');
+		}
+
+		function selectCat(c){ activeCat = c; renderTabs(); renderList(); }
+
+		function bindEvents(){
+			document.getElementById('searchInput').addEventListener('input', renderList);
+			document.getElementById('monthPicker').addEventListener('change', (e)=>{ selectedMonth=e.target.value; renderList(); });
+			document.getElementById('monthPicker').addEventListener('focus', ()=>{ document.getElementById('monthBtn').classList.add('active'); });
+			document.getElementById('monthPicker').addEventListener('blur', ()=>{ document.getElementById('monthBtn').classList.toggle('active', !!selectedMonth); });
+		}
+
+		function getCategoryClass(cat){ const map = { '经济':'cat-economy','政治':'cat-politics','文化':'cat-culture','社会':'cat-society','生态':'cat-ecology' }; return map[cat]||''; }
+
+		function renderList(){
+			const kw = document.getElementById('searchInput').value.trim();
+			const container = document.getElementById('list');
+			const filtered = episodes.filter(e => (activeCat==='全部'||e.category===activeCat) && (!selectedMonth || e.date.startsWith(selectedMonth)) && (!kw || e.title.includes(kw)) );
+			container.innerHTML = filtered.map(item => `
+				<div class="card" onclick="goDetail(${item.id})">
+					<div class="card-tags">
+						<div>
+							<span class="tag primary">纪录片</span>
+							<span class="tag secondary ${getCategoryClass(item.category)}">${item.category}</span>
+							${item.quote ? '<span class="tag quote">金句</span>' : ''}
+						</div>
+					</div>
+					<div class="title">${item.title}</div>
+					<div class="source">来源：${item.source}</div>
+					<div class="meta">
+						<div class="stat"><i class="fas fa-calendar"></i><span>${item.date}</span></div>
+						<div class="stat"><i class="fas fa-eye"></i><span>${item.views}</span></div>
+					</div>
+				</div>
+			`).join('');
+		}
+
+		function goDetail(id){ window.location.href = `纪录片详情.html?id=${id}`; }
+
+		window.addEventListener('load', initPage);
+	</script>
+</body>
+</html>
+
